@@ -32,3 +32,11 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
   I kept the `useLocalStorage` hook for cart persistence and the `useSearchParams` logic for the dietary filter because they perfectly satisfied the lab requirements. Then, the AI initially used `useMemo` for calculating totals and named the order items `items`, but I changed it to calculate totals directly, which is simpler for small carts and used `lines` to match industry-standard database naming.
 - One thing the AI got wrong and how I fixed it: 
   The AI suggested using `<Link to="/" className="btn">Go Home</Link>` for the 404 page. However, the `.btn` CSS class didn't apply the text color correctly, which cause the "Go Home" text to completely invisible against the button background. I fixed it by adding inline styles (`style={{ color: 'white', textDecoration: 'none' }}`) to force the text to be visible and remove the default link underline, while keeping the semantic `<Link>` component.
+
+## Week 5
+- Tool(s): Qwen AI
+- What I asked for: 
+  I asked for helping me with Register page and my personal feature (Dietary tags), and explain the code that I don't understand.
+- What I kept, changed or rejected, and why: 
+  I kept the code only if it is followed the lab sheet's instruction and change otherwise. For my personal feature, I rejected the AI's suggestion to use raw `localStorage.setItem()` and instead using `useLocalStorage` hook so that JSON parsing could be handled automatically.
+- One thing the AI got wrong and how I fixed it: None

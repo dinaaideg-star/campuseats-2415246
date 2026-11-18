@@ -1,8 +1,16 @@
-import { NavLink } from 'react-router'
+import { NavLink, useNavigate } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
+import { useAuth } from '../hooks/useAuth.js'
 
 function Header() {
   const { count } = useCart()
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+  
+  async function handleLogout() {
+    await logout()
+    navigate('/')
+  }
 
   return (
     <header className="header">
@@ -11,11 +19,20 @@ function Header() {
       </NavLink>
       <nav className="nav">
         {/* 'end' is important so it doesn't stay active on other pages starting with / */}
-        <NavLink to="/" end className={({ isActive }) => isActive ? 'link active' : 'link'}>Vendors</NavLink>
-        <NavLink to="/orders" className={({ isActive }) => isActive ? 'link active' : 'link'}>My Orders</NavLink>
-        <NavLink to="/cart" className={({ isActive }) => isActive ? 'link cart active' : 'link cart'}>
+        <NavLink to="/" end>Vendors</NavLink>
+        <NavLink to="/orders">My Orders</NavLink>
+        <NavLink to="/cart">
           Cart <span className="badge">{count}</span>
         </NavLink>
+        
+        {user ? (
+          <>
+            <span className="user-name">Hi, {user.displayName || user.email}</span>
+            <button type="button" className="link" onClick={handleLogout}>Log out</button>
+          </>
+        ) : (
+          <NavLink to="/login">Log in</NavLink>
+        )}
       </nav>
     </header>
   )

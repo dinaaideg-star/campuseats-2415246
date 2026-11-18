@@ -1,18 +1,24 @@
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useVendors } from '../hooks/useVendors.js'
+import { useAuth } from '../hooks/useAuth.js'
+import { useLocalStorage } from '../hooks/useLocalStorage.js'
 import MenuList from '../components/MenuList.jsx'
 import DietaryFilter from '../components/DietaryFilter.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 
 function VendorPage() {
   const { id } = useParams() // gets :id from URL
+  const { user } = useAuth()
   const [searchParams, setSearchParams] = useSearchParams()
   const { vendors, loading, error, reload } = useVendors()
   
   const vendor = vendors.find((v) => v.id === id)
 
+  const storageKey = 'ce-diet-' + (user?.uid || 'guest')
+  const [savedTags, setSavedTags] = useLocalStorage(storageKey, [])
+
   const tagsParam = searchParams.get('tags')
-  const selectedTags = tagsParam ? tagsParam.split(',') : []
+  const selectedTags = tagsParam ? tagsParam.split(',') : savedTags
 
   const filteredMenu = vendor ? vendor.menu.filter((item) => {
     if (selectedTags.length === 0) return true
@@ -37,6 +43,8 @@ function VendorPage() {
     } else {
       setSearchParams({ tags: newTags.join(',') })
     }
+
+    setSavedTags(newTags)
   }
   
   if (loading) return <Loading />
