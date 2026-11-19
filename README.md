@@ -18,6 +18,6 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Credits
 
-Vendors 2–3 data is shared with permission from classmates:
+Vendors 2–3 data shared with permission from classmates:
 - 2416464 (Vendor 2: Dahl's Japanese Ramen)
 - 2410350 (Vendor 3: Shawarma House)
