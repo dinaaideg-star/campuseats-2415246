@@ -1,28 +1,19 @@
 import { Link, useParams, useSearchParams } from 'react-router'
-import { useVendors } from '../hooks/useVendors.js'
-import { useAuth } from '../hooks/useAuth.js'
-import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import DietaryFilter from '../components/DietaryFilter.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 
 function VendorPage() {
   const { id } = useParams() // gets :id from URL
-  const { user } = useAuth()
   const [searchParams, setSearchParams] = useSearchParams()
-  const { vendors, loading, error, reload } = useVendors()
-  
-  const vendor = vendors.find((v) => v.id === id)
-
-  const storageKey = 'ce-diet-' + (user?.uid || 'guest')
-  const [savedTags, setSavedTags] = useLocalStorage(storageKey, [])
+  const { vendor, menu, loading, error } = useVendor(id)
 
   const tagsParam = searchParams.get('tags')
-  const selectedTags = tagsParam ? tagsParam.split(',') : savedTags
+  const selectedTags = tagsParam ? tagsParam.split(',') : []
 
-  const filteredMenu = vendor ? vendor.menu.filter((item) => {
+  const filteredMenu = menu ? menu.filter((item) => {
     if (selectedTags.length === 0) return true
-    
     // check if item has ALL the selected tags
     const itemTags = item.tags ? item.tags.map(t => t.toLowerCase()) : []
     return selectedTags.every((tag) => itemTags.includes(tag))
@@ -37,18 +28,11 @@ function VendorPage() {
     } else {
       newTags.push(tag)
     }
-    
-    if (newTags.length === 0) {
-      setSearchParams({})
-    } else {
-      setSearchParams({ tags: newTags.join(',') })
-    }
-
-    setSavedTags(newTags)
+    setSearchParams(newTags.length === 0 ? {} : { tags: newTags.join(',') })
   }
   
   if (loading) return <Loading />
-  if (error) return <ErrorMessage message={error} onRetry={reload} />
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
   
   if (!vendor) {
     return (
@@ -61,6 +45,8 @@ function VendorPage() {
     )
   }
 
+  const items = filteredMenu.map((item) => ({ ...item, vendorName: vendor.name }))
+
   return (
     <section>
       <p><Link to="/">← All vendors</Link></p>
@@ -72,8 +58,8 @@ function VendorPage() {
         onToggleTag={handleToggleTag} 
       />
 
-      {filteredMenu.length > 0 ? (
-        <MenuList items={filteredMenu} />
+      {items.length > 0 ? (
+        <MenuList items={items} />
       ) : (
         <p className="muted" style={{ marginTop: '1rem' }}>No items match your dietary filters.</p>
       )}

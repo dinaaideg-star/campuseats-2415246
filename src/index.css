@@ -156,7 +156,9 @@ a.card:hover { border-color: var(--green-light); }
 }
 
 
-.link { background: none; border: 0; padding: 0; font: inherit; color: #fff; cursor: pointer; }
+/* duplicate. dah ada */
+/* Week 3 */
+/* .link { background: none; border: 0; padding: 0; font: inherit; color: #fff; cursor: pointer; }
 .link.danger { color: #b3261e; font-size: 0.9rem; }
 .cart-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; align-items: start; }
 @media (max-width: 720px) { .cart-layout { grid-template-columns: 1fr; } }
@@ -173,4 +175,14 @@ a.card:hover { border-color: var(--green-light); }
 .form label { font-weight: 600; font-size: 0.9rem; margin-top: 0.5rem; }
 .form input, .form select { padding: 0.5rem; border: 1px solid #c5cbd3; border-radius: 8px; font: inherit; }
 .field-error { color: #b3261e; font-size: 0.85rem; margin: 0; }
-.error { border-left: 4px solid #b3261e; }
+.error { border-left: 4px solid #b3261e; } */
+
+/* Week 6 */
+/* duplicate. dah ada */
+/* .status-steps { display: flex; gap: 0.4rem; list-style: none; padding: 0; flex-wrap: wrap; }
+.status-steps li { padding: 0.15rem 0.6rem; border-radius: 999px; background: #eef0f3; font-size: 0.8rem; }
+.status-steps li.done { background: var(--green); color: #fff; } */
+
+.order-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
+.order-actions input { width: auto; }
+.btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
