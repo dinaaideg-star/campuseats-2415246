@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
@@ -7,17 +8,13 @@ import { Loading, ErrorMessage } from '../components/Status.jsx'
 function VendorPage() {
   const { id } = useParams() // gets :id from URL
   const [searchParams, setSearchParams] = useSearchParams()
-  const { vendor, menu, loading, error } = useVendor(id)
 
   const tagsParam = searchParams.get('tags')
-  const selectedTags = tagsParam ? tagsParam.split(',') : []
-
-  const filteredMenu = menu ? menu.filter((item) => {
-    if (selectedTags.length === 0) return true
-    // check if item has ALL the selected tags
-    const itemTags = item.tags ? item.tags.map(t => t.toLowerCase()) : []
-    return selectedTags.every((tag) => itemTags.includes(tag))
-  }) : []
+  const selectedTags = useMemo(
+    () => (tagsParam ? tagsParam.split(',') : []),
+    [tagsParam],
+  )
+  const { vendor, menu, loading, error } = useVendor(id, selectedTags)
 
   // update URL when a checkbox is clicked
   function handleToggleTag(tag) {
@@ -45,7 +42,7 @@ function VendorPage() {
     )
   }
 
-  const items = filteredMenu.map((item) => ({ ...item, vendorName: vendor.name }))
+  const items = menu ? menu.map((item) => ({ ...item, vendorName: vendor.name })) : []
 
   return (
     <section>

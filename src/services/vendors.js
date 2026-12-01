@@ -1,4 +1,4 @@
-import { collection, doc, onSnapshot, writeBatch } from 'firebase/firestore'
+import { collection, doc, onSnapshot, writeBatch, query, where } from 'firebase/firestore'
 import { db } from '../firebase.js'
  
 // Every subscribe function returns an unsubscribe function for useEffect cleanup.
@@ -19,11 +19,20 @@ export function subscribeToVendor(vendorId, onData, onError) {
 }
  
 // Menus are a subcollection: vendors/{vendorId}/menu/{itemId}
-export function subscribeToMenu(vendorId, onData, onError) {
+export function subscribeToMenu(vendorId, selectedTags, onData, onError) {
+  const menuRef = collection(db, 'vendors', vendorId, 'menu')
+  let q = menuRef
+  
+  // B6: If tags are selected, filter in the database query
+  if (selectedTags && selectedTags.length > 0) {
+    const tagsToQuery = selectedTags.slice(0, 10) // Firestore limit for array-contains-any is 10 items
+    q = query(menuRef, where('tags', 'array-contains-any', tagsToQuery))
+  }
+  
   // TODO 1: copy subscribeToVendors, but listen to collection(db, 'vendors', vendorId, 'menu')
   // Hint: map each doc to ({ id: d.id, vendorId, ...d.data() }) so the cart knows the vendor.
   return onSnapshot(
-    collection(db, 'vendors', vendorId, 'menu'),
+    q,
     (snapshot) => onData(snapshot.docs.map((d) => ({ id: d.id, vendorId, ...d.data() }))),
     onError,
   )
