@@ -44,7 +44,7 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 ## Week 6
 - Tool(s): Qwen AI
 - What I asked for: 
-  I asked for helping me with Register page and my personal feature (Dietary tags), and explain the code that I don't understand.
+  I asked the AI for helping me move my personal feature (Dietary tags and filter) from filtering using localStorage to a Firestore `array-contains-any` query.
 - What I kept, changed or rejected, and why: 
-  I kept the code only if it is followed the lab sheet's instruction and change otherwise. For my personal feature, I rejected the AI's suggestion to use raw `localStorage.setItem()` and instead using `useLocalStorage` hook so that JSON parsing could be handled automatically.
+  When implementing the Week 6 dietary filter, the AI's initial code caused a massive performance lag. I realized the `selectedTags` array was triggering an infinite `useEffect` loop because it lacked a stable identity. So, I fixed the lag by changing the code to wrap `selectedTags` in `useMemo`.
 - One thing the AI got wrong and how I fixed it: None
