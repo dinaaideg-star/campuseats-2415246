@@ -59,12 +59,13 @@ export function subscribeToVendor(vendorId, onData, onError) {
 // Week 6: Listen to a specific vendor's menu (with dietary filter support)
 // Menus are a subcollection: vendors/{vendorId}/menu/{itemId}
 export function subscribeToMenu(vendorId, selectedTags, onData, onError) {
+  const tags = Array.isArray(selectedTags) ? selectedTags : []; // If selectedTags is missing / not array, default  to empty array.
   const menuRef = collection(db, 'vendors', vendorId, 'menu')
   let q = menuRef
   
   // B6: If tags are selected, filter in the database query
-  if (selectedTags && selectedTags.length > 0) {
-    const tagsToQuery = selectedTags.slice(0, 10) // Firestore limit for array-contains-any is 10 items
+  if (tags.length > 0) {
+    const tagsToQuery = tags.slice(0, 10) // Firestore limit for array-contains-any is 10 items
     q = query(menuRef, where('tags', 'array-contains-any', tagsToQuery))
   }
   
