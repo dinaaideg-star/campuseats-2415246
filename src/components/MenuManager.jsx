@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useSubscription } from '../hooks/useSubscription.js'
 import { subscribeToMenu, addMenuItem, setItemAvailable, deleteMenuItem } from '../services/vendors.js'
  
-const EMPTY = { name: '', description: '', price: '', category: '', photoUrl: '' }
+const EMPTY = { name: '', description: '', price: '', category: '', photoUrl: '', tags: [] }
+const ALL_TAGS = ['vegetarian', 'vegan', 'spicy', 'gluten-free', 'halal']
  
 function MenuManager({ vendorId }) {
   const { data: menu } = useSubscription(subscribeToMenu, [vendorId], [])
@@ -10,6 +11,16 @@ function MenuManager({ vendorId }) {
   const [error, setError] = useState('')
   const handleChange = (e) => setValues((prev) => ({ ...prev, [e.target.name]: e.target.value }))
  
+  function handleToggleTag(tag) {
+    setValues(prev => {
+      const hasTag = prev.tags.includes(tag)
+      return {
+        ...prev,
+        tags: hasTag ? prev.tags.filter(t => t !== tag) : [...prev.tags, tag]
+      }
+    })
+  }
+  
   async function handleAdd(e) {
     e.preventDefault()
     const price = Number(values.price)
@@ -37,6 +48,22 @@ function MenuManager({ vendorId }) {
           <input key={f} name={f} placeholder={f === 'photoUrl' ? 'Photo link (optional)' : f}
             type={f === 'price' ? 'number' : 'text'} value={values[f]} onChange={handleChange} />
         ))}
+        
+        {/* Dietary Tag Checkboxes for the Vendor */}
+        <p style={{ fontWeight: '600', fontSize: '0.9rem', marginTop: '0.5rem', marginBottom: '0.2rem' }}>Dietary tags</p>
+        <div style={{ display: 'flex', gap: '0.7rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
+          {ALL_TAGS.map(tag => (
+            <label key={tag} style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.85rem' }}>
+              <input 
+                type="checkbox" 
+                checked={values.tags.includes(tag)} 
+                onChange={() => handleToggleTag(tag)} 
+              />
+              {tag}
+            </label>
+          ))}
+        </div>
+        
         {error && <p className="field-error" role="alert">{error}</p>}
         <button type="submit" className="btn">Add item</button>
       </form>
