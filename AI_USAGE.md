@@ -48,3 +48,11 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I kept, changed or rejected, and why: 
   When implementing the Week 6 dietary filter, the AI's initial code caused a massive performance lag. I realized the `selectedTags` array was triggering an infinite `useEffect` loop because it lacked a stable identity. So, I fixed the lag by changing the code to wrap `selectedTags` in `useMemo`.
 - One thing the AI got wrong and how I fixed it: None
+
+## Week 7
+- Tool(s): Qwen AI
+- What I asked for: 
+  I asked to help me fixed the crash and understand why it happened when doing B3 (Vendor Dashboard). It happened because the code clashes with my personal feature in Week 6. The function is expecting `selectedTags` as the second argument, but the hook handed the `onData` function instead. I also asked about Firestore Security Rules, test those rules in the Rules Playground, and help me with my personal feature.
+- What I kept, changed or rejected, and why: 
+  I kept the AI suggestion to fix the crash by handling the missing tags. Furthermore, I rejected the idea of uploading actual image files for the menu photos because the lab strictly forbids upgrading to the paid Blaze plan. Instead, I kept the solution of just pasting image URLs from the internet.
+- One thing the AI got wrong and how I fixed it: None

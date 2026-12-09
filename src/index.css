@@ -186,3 +186,6 @@ a.card:hover { border-color: var(--green-light); }
 .order-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
 .order-actions input { width: auto; }
 .btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
+
+/* Week 7 */
+.cart-line { padding-left: 0.75rem; }

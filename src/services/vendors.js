@@ -59,7 +59,13 @@ export function subscribeToVendor(vendorId, onData, onError) {
 // Week 6: Listen to a specific vendor's menu (with dietary filter support)
 // Menus are a subcollection: vendors/{vendorId}/menu/{itemId}
 export function subscribeToMenu(vendorId, selectedTags, onData, onError) {
-  const tags = Array.isArray(selectedTags) ? selectedTags : []; // If selectedTags is missing / not array, default  to empty array.
+  if (typeof selectedTags === 'function') {
+    onError = onData;
+    onData = selectedTags;
+    selectedTags = [];
+  }
+
+  const tags = Array.isArray(selectedTags) ? selectedTags : []; // if selectedTags is missing / not array, default  to empty array.
   const menuRef = collection(db, 'vendors', vendorId, 'menu')
   let q = menuRef
   
