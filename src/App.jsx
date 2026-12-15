@@ -11,13 +11,15 @@ import OrdersPage from './pages/OrdersPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
-import SeedPage from './pages/SeedPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 
 import BecomeVendorPage from './pages/BecomeVendorPage.jsx'
-import AdminPage from './pages/AdminPage.jsx'
-import DashboardPage from './pages/DashboardPage.jsx'
 import RoleRoute from './components/RoleRoute.jsx'
+import { lazy } from 'react'
+
+const DashboardPage = lazy(() => import('./pages/DashboardPage.jsx'))
+const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
+const SeedPage = lazy(() => import('./pages/SeedPage.jsx'))
 
 function App() {
   return (
