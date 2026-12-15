@@ -56,3 +56,11 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I kept, changed or rejected, and why: 
   I kept the AI suggestion to fix the crash by handling the missing tags. Furthermore, I rejected the idea of uploading actual image files for the menu photos because the lab strictly forbids upgrading to the paid Blaze plan. Instead, I kept the solution of just pasting image URLs from the internet.
 - One thing the AI got wrong and how I fixed it: None
+
+## Week 8
+- Tool(s): Qwen AI
+- What I asked for: 
+  I asked to help and guide me with Firebase hosting deployment and dietary tags filter test.
+- What I kept, changed or rejected, and why: 
+  I didn't really follow it much because I mostly relied on the lab sheet.
+- One thing the AI got wrong and how I fixed it: None

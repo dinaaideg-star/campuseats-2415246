@@ -83,3 +83,39 @@ Answer in your own words (4–8 sentences each).
 
     Hiding buttons in React is only a User Interface (UI) trick. If a student knows how to use the browser Developer Tools (F12), they can open the Console and type Firestore commands directly, like `updateDoc(doc(db, 'vendors/.../menu/...'), { price: 0 })`. React cannot stop this because the code is running in the browser, which the user controls. <br>
     What actually stops them is the Firestore Security Rules. When the student tries to send that command from the console, the request goes to Google's servers first. Then, Google checks the rules and rejects the request with a `permission-denied` error if they see that the student's UID does not match the `vendorOwner` before it ever touches the database.
+
+# Week 8 reflection
+
+Answer in your own words (4–8 sentences each).
+
+1.  List your tests (at least 3). For each: what it checks, and what bug it would catch. 
+*`(M2 - 4.1 Tests)`*
+
+    *   `validation.test.js` <br>
+    It checks pure checkout validation function and ensures users can't submit an empty form or a pickup time outside of operating hours such as 23:15. This would detect an error where the user accidentally schedules an order while the campus is closed.
+
+    *   `MenuItemCard.test.jsx` <br>
+    It is a component test that checks whether the food item renders correctly and the "Add to cart" button works. It also checks if the button is disabled when an item is "Sold out". This would catch a UI bug where the user could still click and add an unavailable item to their cart.
+
+    *   `ProtectedRoute.test.jsx` <br>
+    It checks routing security and mocks the authentication hook to prove that a guest is kicked to the login page, while a logged-in user can see the page. This would catch a major security bug where an unauthenticated user could access the Cart or Orders pages just by typing the URL.
+
+    *   `features.test.js` <br>
+    This tests my personal feature (Dietary tags and filter). It checks the pure `filterByTags` function to ensure it returns all items when no tags are ticked, correctly filters by one or two tags, and handles the edge case where no items match the tags. This would catch a logic bug where the filter crashes or shows the wrong food items when the user selects specific dietary requirements.
+
+2.  Your deployment: the steps you ran, your live URL, and one problem you hit (e.g. 404 on refresh) with its fix. 
+*`(M2 - 4.2 Deployment)`*
+
+    For the deployment, the steps I ran are as follows: <br>
+    1. I ran `firebase init hosting` in the VS Code terminal, selected my existing project (campuseats-2415246), set the public directory to `dist`, answered "Yes" to configuring it as a single-page app, and "No" to deploying GitHub. 
+    2. I added a deploy script to `package.json` (`"deploy": "npm run build && firebase deploy"`). 
+    3. I ran `npm run deploy`, which built the app and uploaded it to Firebase Hosting. <br>
+    
+    My live URL is https://campuseats-2415246.web.app.
+
+    One problem I hit was that after deploying, one of my menu item photos, which is Butter Croissant, failed to load on the live site, even though it worked perfectly on `localhost`. I opened Chrome DevTools (F12) → Network tab, filtered by Img, and saw that the request for that image returned a 403 (Forbidden) error. This happened because the image host blocks "hotlinking", where it refuses to display its image when the page requesting it is not `localhost`. The fix was to go into the Firebase Console, open the Butter Croissant menu document, and replace the `photoUrl` with a direct link from a host that allows hotlinking. Since my app uses onSnapshot, the live site updated the image instantly without having to redeploy.
+
+3.  One decision from Weeks 5–8 you would make differently now, and why. 
+*`(M2 - 4.4 One thing I would change)`*
+
+    I wish I had started writing automated tests in the early weeks instead of waiting until Week 8. Before I set up Vitest, whenever I changed a small piece of logic, such as the checkout validation or the cart quantity, I had to manually open the browser, log in, click through the menu, and add items to the cart just to see if it still worked. Now that I have automated tests for `validateCheckout` and `MenuItemCard`, I can break the code, fix it, and know instantly if it works without clicking anything. If I had set up testing earlier, I would have saved hours of manual clicking and debugging.
